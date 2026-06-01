@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모던 카드 레이아웃 - 바이브 코딩</title>
+    <style>
+        /* [1. 전역 스타일 및 변수 설정] */
+        :root {
+            --primary-color: #4a90e2;    /* 메인 포인트 컬러 */
+            --hover-color: #357abd;      /* 버튼 호버 시 컬러 */
+            --bg-color: #f0f2f5;         /* 전체 배경색 */
+            --text-main: #2c3e50;        /* 메인 글자색 */
+            --text-sub: #7f8c8d;         /* 보조 설명 글자색 */
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); /* 카드 그림자 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* [2. 카드 레이아웃 그리드] */
+        .card-wrapper {
+            display: grid;
+            /* 데스크탑: 가로로 3개 정렬 */
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px; /* 카드 사이 간격 */
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* [3. 카드 개별 컨테이너] */
+        .card {
+            background: #ffffff;
+            border-radius: 16px;       /* 모서리 둥글게 */
+            overflow: hidden;          /* 자식 요소(이미지) 넘침 방지 */
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease; /* 호버 애니메이션 효과 */
+            display: flex;
+            flex-direction: column;    /* 내부 요소를 세로로 배치 */
+        }
+
+        /* 마우스 호버 시 카드 들림 효과 */
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        /* [4. 상단: 이미지 영역] */
+        .card-header {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 비율 유지하며 꽉 채우기 */
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-header img {
+            transform: scale(1.05); /* 호버 시 이미지 살짝 확대 */
+        }
+
+        /* [5. 중단: 설명 텍스트 영역] */
+        .card-body {
+            padding: 24px;
+            flex-grow: 1; /* 텍스트가 부족해도 공간을 차지하도록 설정 */
+        }
+
+        .card-body h2 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .card-body p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-sub);
+        }
+
+        /* [6. 하단: 버튼 영역] */
+        .card-footer {
+            padding: 0 24px 24px 24px;
+            text-align: center; /* 버튼 중앙 정렬 */
+        }
+
+        .btn-link {
+            display: inline-block;
+            padding: 12px 32px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            text-decoration: none; /* 링크 밑줄 제거 */
+            border-radius: 50px;   /* 둥근 버튼 디자인 */
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease;
+        }
+
+        /* 버튼 호버 시 색상 변화 */
+        .btn-link:hover {
+            background-color: var(--hover-color);
+        }
+
+        /* [7. 반응형 디자인: 모바일 대응] */
+        @media (max-width: 900px) {
+            .card-wrapper {
+                grid-template-columns: repeat(2, 1fr); /* 태블릿: 2열 */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card-wrapper {
+                grid-template-columns: 1fr; /* 모바일: 1열(세로 정렬) */
+                gap: 20px;
+            }
+            body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-wrapper">
+        <!-- 첫 번째 카드: 곱셈공식 액티비티 연결 -->
+        <article class="card">
+            <div class="card-header">
+                <img src="https://picsum.photos/id/60/600/400" alt="Math Activity">
+            </div>
+            <div class="card-body">
+                <h2>곱셈공식 조립하기</h2>
+                <p>카드를 직접 조립하며 곱셈공식의 원리를 재미있게 배워보세요. 고등학생을 위한 맞춤형 연습 도구입니다.</p>
+            </div>
+            <div class="card-footer">
+                <a href="activity.html" class="btn-link">접속하기</a>
+            </div>
+        </article>
+
+        <!-- 두 번째 카드 -->
+        <article class="card">
+            <div class="card-header">
+                <img src="https://picsum.photos/id/10/600/400" alt="Landscape">
+            </div>
+            <div class="card-body">
+                <h2>자연 친화적 여행</h2>
+                <p>도심을 떠나 대자연의 품속에서 진정한 휴식과 영감을 얻을 수 있는 특별한 여행지를 추천해 드립니다.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#" class="btn-link">접속하기</a>
+            </div>
+        </article>
+
+        <!-- 세 번째 카드 -->
+        <article class="card">
+            <div class="card-header">
+                <img src="https://picsum.photos/id/180/600/400" alt="Cityscape">
+            </div>
+            <div class="card-body">
+                <h2>미래형 스마트 시티</h2>
+                <p>혁신적인 데이터 인프라와 친환경 에너지 시스템이 결합된 내일의 도시, 스마트 시티의 비전을 만나보세요.</p>
+            </div>
+            <div class="card-footer">
+                <a href="#" class="btn-link">접속하기</a>
+            </div>
+        </article>
+    </div>
+
+</body>
+</html>

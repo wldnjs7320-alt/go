@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>곱셈공식 조립형 연습</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f5a623;
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --accent-color: #e74c3c;
+            --success-color: #2ecc71;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #e1e8ed;
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* 문제 영역 */
+        .question-box {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 3px dashed var(--primary-color);
+            border-radius: 15px;
+            background-color: #f9fbff;
+        }
+
+        #question-text {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        /* 답안 조립 영역 */
+        .assembly-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        #answer-zone {
+            min-height: 100px;
+            padding: 15px;
+            background: #fff;
+            border: 3px solid var(--secondary-color);
+            border-radius: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        #answer-zone.drag-over {
+            background: #fff8e1;
+        }
+
+        /* 선택지 영역 */
+        .choice-section {
+            margin-bottom: 30px;
+        }
+
+        #choice-zone {
+            min-height: 120px;
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        /* 카드 디자인 */
+        .card {
+            padding: 12px 20px;
+            background: var(--card-bg);
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+
+        .card:active {
+            transform: scale(0.95);
+        }
+
+        .card.dragging {
+            opacity: 0.5;
+        }
+
+        /* 버튼 영역 */
+        .controls {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        #submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        #submit-btn:hover {
+            background-color: #357abd;
+        }
+
+        #next-btn {
+            background-color: var(--success-color);
+            color: white;
+            display: none;
+        }
+
+        /* 결과 및 힌트 */
+        #feedback {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.3rem;
+            min-height: 2em;
+            font-weight: bold;
+        }
+
+        .hint-text {
+            color: var(--accent-color);
+        }
+
+        .success-text {
+            color: var(--success-color);
+        }
+
+        /* 최종 결과 모달 */
+        #final-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.95);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            text-align: center;
+        }
+
+        #final-screen h2 {
+            font-size: 4rem;
+            color: var(--primary-color);
+        }
+
+        #final-screen p {
+            font-size: 2rem;
+            margin: 20px 0;
+        }
+
+        /* 반응형 */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            #question-text { font-size: 2rem; }
+            .card { font-size: 1.2rem; padding: 8px 15px; }
+            button { padding: 10px 25px; font-size: 1.2rem; }
+        }
+
+        /* 수식 첨자 스타일 */
+        sup {
+            font-size: 0.7em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🧩 곱셈공식 조립하기</h1>
+        <div class="stats">
+            <span>문제: <span id="current-idx">1</span> / <span id="total-idx">10</span></span>
+            <span>맞힌 개수: <span id="score">0</span></span>
+        </div>
+    </header>
+
+    <div class="question-box">
+        <div id="question-text"></div>
+    </div>
+
+    <div class="assembly-section">
+        <div class="section-title">💡 답안 조립 영역 (카드를 클릭하거나 드래그해서 완성하세요)</div>
+        <div id="answer-zone"></div>
+    </div>
+
+    <div class="choice-section">
+        <div class="section-title">🗂️ 선택지 카드</div>
+        <div id="choice-zone"></div>
+    </div>
+
+    <div id="feedback"></div>
+
+    <div class="controls">
+        <button id="submit-btn">답 제출하기</button>
+        <button id="next-btn">다음 문제</button>
+    </div>
+</div>
+
+<div id="final-screen">
+    <h2>🎉 완료!</h2>
+    <p id="final-score-text"></p>
+    <button onclick="location.reload()">다시 도전하기</button>
+</div>
+
+<script>
+    /**
+     * 문제 은행 (Question Bank)
+     * q: 문제 식
+     * correct: 정답 카드의 순서 배열
+     * choices: 선택지에 표시될 전체 카드 (정답 + 오답)
+     * hint: 오답 시 보여줄 힌트
+     */
+    const questionBank = [
+        {
+            q: "(a + b)²",
+            correct: ["a²", "+", "2ab", "+", "b²"],
+            choices: ["a²", "+", "2ab", "+", "b²", "-", "ab", "2a²", "2b²", "a", "b"],
+            hint: "(a+b)² = a² + 2ab + b² 입니다. 가운데 항인 2ab를 잊지 마세요!"
+        },
+        {
+            q: "(a - b)²",
+            correct: ["a²", "-", "2ab", "+", "b²"],
+            choices: ["a²", "-", "2ab", "+", "b²", "+", "2ab", "a²", "b²", "-2ab", "-b²"],
+            hint: "(a-b)² = a² - 2ab + b² 입니다. 부호에 주의하세요!"
+        },
+        {
+            q: "(a + b)(a - b)",
+            correct: ["a²", "-", "b²"],
+            choices: ["a²", "-", "b²", "+", "2ab", "a² + b²", "a", "b", "2a²", "2b²"],
+            hint: "합차 공식입니다! 결과는 제곱의 차(a² - b²)로 나옵니다."
+        },
+        {
+            q: "(x + 3)(x + 5)",
+            correct: ["x²", "+", "8x", "+", "15"],
+            choices: ["x²", "+", "8x", "+", "15", "x", "2x", "15x", "8", "3x", "5x"],
+            hint: "x² + (3+5)x + (3×5) 순서로 계산해 보세요."
+        },
+        {
+            q: "(2x + 3)²",
+            correct: ["4x²", "+", "12x", "+", "9"],
+            choices: ["4x²", "+", "12x", "+", "9", "2x²", "6x", "12", "4x", "9x", "+"],
+            hint: "(2x)² + 2(2x)(3) + 3² 을 각각 계산해 보세요."
+        },
+        {
+            q: "(x - 4)(x + 5)",
+            correct: ["x²", "+", "x", "-", "20"],
+            choices: ["x²", "+", "x", "-", "20", "-x", "+20", "9x", "-9x", "x²", "-"],
+            hint: "-4와 +5를 더하면 +1, 곱하면 -20이 됩니다."
+        },
+        {
+            q: "(3a - b)²",
+            correct: ["9a²", "-", "6ab", "+", "b²"],
+            choices: ["9a²", "-", "6ab", "+", "b²", "3a²", "6a", "2ab", "-3ab", "9a", "+"],
+            hint: "(3a)² - 2(3a)(b) + b² 을 계산해 보세요."
+        },
+        {
+            q: "(2x + 1)(2x - 1)",
+            correct: ["4x²", "-", "1"],
+            choices: ["4x²", "-", "1", "2x²", "+1", "-4x", "4x", "2", "4", "x²"],
+            hint: "(2x)² - 1² 형태의 합차 공식입니다."
+        },
+        {
+            q: "(x - 7)(x + 3)",
+            correct: ["x²", "-", "4x", "-", "21"],
+            choices: ["x²", "-", "4x", "-", "21", "+4x", "+21", "10x", "-10x", "-21x", "x"],
+            hint: "-7과 +3을 더하면 -4, 곱하면 -21이 됩니다."
+        },
+        {
+            q: "(5x + 2)²",
+            correct: ["25x²", "+", "20x", "+", "4"],
+            choices: ["25x²", "+", "20x", "+", "4", "10x²", "10x", "25x", "20", "4x", "5x"],
+            hint: "(5x)² + 2(5x)(2) + 2² 을 계산해 보세요."
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let isAnswered = false;
+
+    const questionTextEl = document.getElementById('question-text');
+    const answerZoneEl = document.getElementById('answer-zone');
+    const choiceZoneEl = document.getElementById('choice-zone');
+    const feedbackEl = document.getElementById('feedback');
+    const currentIdxEl = document.getElementById('current-idx');
+    const totalIdxEl = document.getElementById('total-idx');
+    const scoreEl = document.getElementById('score');
+    const submitBtn = document.getElementById('submit-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    // 초기화
+    function init() {
+        totalIdxEl.textContent = questionBank.length;
+        loadQuestion();
+    }
+
+    // 문제 로드
+    function loadQuestion() {
+        const qData = questionBank[currentQuestionIndex];
+        questionTextEl.innerHTML = formatMath(qData.q);
+        answerZoneEl.innerHTML = '';
+        feedbackEl.innerHTML = '';
+        isAnswered = false;
+        
+        currentIdxEl.textContent = currentQuestionIndex + 1;
+        submitBtn.style.display = 'inline-block';
+        nextBtn.style.display = 'none';
+
+        // 선택지 셔플 및 생성
+        const shuffledChoices = [...qData.choices].sort(() => Math.random() - 0.5);
+        choiceZoneEl.innerHTML = '';
+        shuffledChoices.forEach(text => {
+            const card = createCard(text);
+            choiceZoneEl.appendChild(card);
+        });
+    }
+
+    // 카드 생성 (드래그 앤 드롭 및 클릭 이벤트 포함)
+    function createCard(text) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = formatMath(text);
+        card.dataset.value = text;
+        card.draggable = true;
+
+        // 클릭 이벤트: 누르면 답안 영역으로 이동
+        card.addEventListener('click', () => {
+            if (isAnswered) return;
+            if (card.parentElement === choiceZoneEl) {
+                moveToAnswer(card);
+            } else {
+                moveToChoice(card);
+            }
+        });
+
+        // 드래그 시작
+        card.addEventListener('dragstart', (e) => {
+            if (isAnswered) {
+                e.preventDefault();
+                return;
+            }
+            card.classList.add('dragging');
+            e.dataTransfer.setData('text/plain', ''); // Firefox 호환용
+        });
+
+        card.addEventListener('dragend', () => {
+            card.classList.remove('dragging');
+        });
+
+        return card;
+    }
+
+    // 답안 영역으로 카드 이동
+    function moveToAnswer(card) {
+        answerZoneEl.appendChild(card);
+    }
+
+    // 선택지 영역으로 카드 복귀
+    function moveToChoice(card) {
+        choiceZoneEl.appendChild(card);
+    }
+
+    // 드래그 앤 드롭 존 설정
+    [answerZoneEl, choiceZoneEl].forEach(zone => {
+        zone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            zone.classList.add('drag-over');
+        });
+
+        zone.addEventListener('dragleave', () => {
+            zone.classList.remove('drag-over');
+        });
+
+        zone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            zone.classList.remove('drag-over');
+            const draggingCard = document.querySelector('.dragging');
+            if (draggingCard) {
+                zone.appendChild(draggingCard);
+            }
+        });
+    });
+
+    // 수식 텍스트 포맷팅 (²를 <sup>로 변환)
+    function formatMath(text) {
+        return text.replace(/²/g, '<sup>2</sup>');
+    }
+
+    // 답 제출 및 채점
+    submitBtn.addEventListener('click', () => {
+        if (isAnswered) return;
+
+        const assembledCards = Array.from(answerZoneEl.children);
+        const assembledValues = assembledCards.map(c => c.dataset.value);
+        const correctValues = questionBank[currentQuestionIndex].correct;
+
+        if (assembledValues.length === 0) {
+            feedbackEl.innerHTML = '<span class="hint-text">카드를 조립해 답안을 만들어주세요!</span>';
+            return;
+        }
+
+        // 배열 비교 (순서와 값 모두 일치해야 함)
+        const isCorrect = JSON.stringify(assembledValues) === JSON.stringify(correctValues);
+
+        if (isCorrect) {
+            score++;
+            scoreEl.textContent = score;
+            feedbackEl.innerHTML = '<span class="success-text">정답입니다! 참 잘했어요! 👏</span>';
+            isAnswered = true;
+            submitBtn.style.display = 'none';
+            nextBtn.style.display = 'inline-block';
+        } else {
+            const hint = questionBank[currentQuestionIndex].hint;
+            feedbackEl.innerHTML = `<span class="hint-text">오답입니다. 힌트: ${hint}</span>`;
+        }
+    });
+
+    // 다음 문제로 이동
+    nextBtn.addEventListener('click', () => {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questionBank.length) {
+            loadQuestion();
+        } else {
+            showFinalResult();
+        }
+    });
+
+    // 최종 결과 화면
+    function showFinalResult() {
+        const finalScreen = document.getElementById('final-screen');
+        const finalScoreText = document.getElementById('final-score-text');
+        finalScreen.style.display = 'flex';
+        finalScoreText.textContent = `${questionBank.length}문제 중 ${score}문제를 맞혔습니다!`;
+    }
+
+    init();
+</script>
+
+</body>
+</html>
